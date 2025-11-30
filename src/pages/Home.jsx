@@ -1,6 +1,8 @@
 import { useEffect, useState, useRef } from "react";
 import { Link } from "react-router-dom";
 import FadeUp from "./FadeUp";
+import FadeLeft from "./FadeLeft";
+import FadeRight from "./FadeRight";
 
 // Image paths
 const itemImages = [
@@ -149,6 +151,7 @@ function Home() {
       <section
         ref={sectionRef}
         style={{
+          // backgroundColor: "#ffffff",
           minHeight: "100vh",
           padding: "80px 20px",
           display: "flex",
@@ -305,6 +308,153 @@ function Home() {
             ))}
           </div>
         </FadeUp>
+      </section>
+
+      {/* HOW IT WORKS SECTION */}
+      <section
+        style={{
+          minHeight: "90vh",
+          padding: "80px 20px",
+          display: "flex",
+          alignItems: "center",
+          justifyContent: "center",
+          color: "#0f172a",
+        }}
+      >
+        <div
+          style={{
+            display: "grid",
+            gridTemplateColumns: "1fr 1fr 1fr",
+            gap: "40px",
+            width: "100%",
+            maxWidth: "1200px",
+            alignItems: "center",
+          }}
+        >
+          {/* LEFT COLUMN */}
+          <FadeLeft>
+            <div
+              style={{ display: "flex", flexDirection: "column", gap: "24px" }}
+            >
+              {[
+                {
+                  title: "Step 1: Capture the Item",
+                  text: "Take a clear photo of the lost or found item. Make sure it's well-lit and focused.",
+                  bg: "#ffffff",
+                  color: "#1e3a8a",
+                },
+                {
+                  title: "Step 2: Describe It",
+                  text: "Write a short description including color, brand, and any unique features.",
+                  bg: "#ffffffff",
+                  color: "#1e3a8a",
+                },
+              ].map((item, i) => (
+                <div
+                  key={i}
+                  style={{
+                    background: item.bg,
+                    color: item.color,
+                    padding: "28px",
+                    borderRadius: "18px",
+                    boxShadow: "0 6px 16px rgba(0,0,0,0.06)",
+                    minHeight: "220px",
+                    display: "flex",
+                    flexDirection: "column",
+                    justifyContent: "center",
+                  }}
+                >
+                  <div
+                    style={{
+                      fontWeight: 600,
+                      fontSize: "1.2rem",
+                      marginBottom: "10px",
+                    }}
+                  >
+                    {item.title}
+                  </div>
+                  <div style={{ fontSize: "0.95rem", opacity: 0.85 }}>
+                    {item.text}
+                  </div>
+                </div>
+              ))}
+            </div>
+          </FadeLeft>
+          {/* CENTER COLUMN */}
+          <div style={{ textAlign: "center" }}>
+            <div
+              style={{
+                fontSize: "2.6rem",
+                fontWeight: 400,
+                marginBottom: "16px",
+                color: "#fcfcfdff",
+              }}
+            >
+              How It Works
+            </div>
+            <p
+              style={{
+                fontSize: "1rem",
+                color: "#d7daddff",
+                maxWidth: "300px",
+                margin: "0 auto",
+              }}
+            >
+              Uploading a lost or found item is quick and easy. Just follow
+              these four simple steps.
+            </p>
+          </div>
+
+          {/* RIGHT COLUMN */}
+          <FadeRight>
+            <div
+              style={{ display: "flex", flexDirection: "column", gap: "24px" }}
+            >
+              {[
+                {
+                  title: "Step 3: Add Location",
+                  text: "Mention where the item was lost or found — building, room, or general area.",
+                  bg: "#ffffff",
+                  color: "#1e3a8a",
+                },
+                {
+                  title: "Step 4: Submit & Match",
+                  text: "Upload the report. Our system will instantly search for possible matches.",
+                  bg: "#ffffff",
+                  color: "#1e3a8a",
+                },
+              ].map((item, i) => (
+                <div
+                  key={i}
+                  style={{
+                    background: item.bg,
+                    color: item.color,
+                    padding: "28px",
+                    borderRadius: "18px",
+                    boxShadow: "0 6px 16px rgba(0,0,0,0.06)",
+                    minHeight: "220px",
+                    display: "flex",
+                    flexDirection: "column",
+                    justifyContent: "center",
+                  }}
+                >
+                  <div
+                    style={{
+                      fontWeight: 600,
+                      fontSize: "1.2rem",
+                      marginBottom: "10px",
+                    }}
+                  >
+                    {item.title}
+                  </div>
+                  <div style={{ fontSize: "0.95rem", opacity: 0.85 }}>
+                    {item.text}
+                  </div>
+                </div>
+              ))}
+            </div>
+          </FadeRight>
+        </div>
       </section>
     </div>
   );
